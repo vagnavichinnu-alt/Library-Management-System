@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Library</title>
+</head>
+<body style="background:purple;text-align:center;padding:50px;">
+<h1 style="color:white;">📚 My Library Management System 📚</h1>
+<button onclick="addBook()">➕ Add Book</button><br><br>
+<button onclick="viewBooks()">📖 View Books</button><br><br>
+<button onclick="searchBook()">🔍 Search Book</button><br><br>
+<button onclick="bookCount()">📊 Total Books</button><br><br>
+<button onclick="deleteBook()">❌ Delete Book</button>
+<script>
+let books=[];
+function addBook(){
+let bookName=prompt("Book name enti bro?");
+if(bookName!=""){
+books.push(bookName);
+alert("Added: "+bookName);
+}
+}
+function viewBooks(){
+if(books.length==0){
+alert("Books lev bro");
+}else{
+alert("Your Books:\n"+books.join("\n"));
+}
+}
+function searchBook(){
+let search=prompt("E book search cheyyali?");
+let found=books.find(b=>b==search);
+if(found){
+alert("Book undi bro: "+found);
+}else{
+alert("Book ledu bro");
+}
+}
+function bookCount(){
+alert("Total Books: "+books.length);
+}
+function deleteBook(){
+let book=prompt("E book delete cheyyali?");
+let index=books.indexOf(book);
+if(index>-1){
+books.splice(index,1);
+alert("Deleted: "+book);
+}else{
+alert("Book ledu bro");
+}}
+</script>
+</body>
+</html>
